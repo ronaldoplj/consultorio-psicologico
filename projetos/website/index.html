@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDR Soluções Tecnológicas - Sites Profissionais que Convertem</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/empresa.png" alt="RDR Soluções Tecnológicas" class="logo-img">
+                <span class="logo-text">RDR Soluções</span>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#services">Serviços</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#calculator">Calculadora</a></li>
+                <li><a href="#briefing">Briefing</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-particles"></div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span>🚀 RDR Soluções - Mais de 50 projetos entregues</span>
+                </div>
+                
+                <h1>
+                    <span class="highlight">Transformamos</span> sua ideia em um 
+                    <span class="typewriter">Site que Vende</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Sites profissionais que <strong>geram leads, aumentam vendas</strong> e fazem seu negócio <strong>crescer 300%</strong> online
+                </p>
+                
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">⚡</span>
+                        <span>Entrega em até 15 dias</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">💰</span>
+                        <span>Preços a partir de R$ 997</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🛡️</span>
+                        <span>Garantia de 30 dias</span>
+                    </div>
+                </div>
+                
+                <div class="hero-cta">
+                    <button class="cta-button primary" onclick="scrollToContact()">
+                        <span>🎯 Quero Meu Site Agora</span>
+                        <small>Orçamento gratuito em 24h</small>
+                    </button>
+                    
+                    <button class="cta-button secondary" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">
+                        <span>👀 Ver Projetos</span>
+                    </button>
+                </div>
+                
+                <div class="social-proof">
+                    <p>Empresas que confiam na RDR Soluções Tecnológicas:</p>
+                    <div class="clients-logos">
+                        <div class="client-logo">Silva & Associados</div>
+                        <div class="client-logo">Bella Moda</div>
+                        <div class="client-logo">VitaSaúde</div>
+                        <div class="client-logo">Sabor & Arte</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="floating-elements">
+                    <div class="floating-card card-1">
+                        <div class="mini-chart">
+                            <div class="chart-bar" style="height: 20px;"></div>
+                            <div class="chart-bar" style="height: 35px;"></div>
+                            <div class="chart-bar" style="height: 50px;"></div>
+                            <div class="chart-bar" style="height: 30px;"></div>
+                        </div>
+                        <small>+300% vendas</small>
+                    </div>
+                    
+                    <div class="floating-card card-2">
+                        <div class="satisfaction-circle">98%</div>
+                        <small>Satisfação</small>
+                    </div>
+                    
+                    <div class="floating-card card-3">
+                        <div class="speed-indicator">⚡ 0.8s</div>
+                        <small>Carregamento</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <div class="container">
+                <h2>Nossos Serviços</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🌐</div>
+                        <h3>Sites Institucionais</h3>
+                        <p>Sites profissionais para apresentar sua empresa e conquistar credibilidade</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🛒</div>
+                        <h3>E-commerce</h3>
+                        <p>Lojas virtuais completas com sistema de pagamento e gestão de produtos</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">📱</div>
+                        <h3>Sites Responsivos</h3>
+                        <p>Design adaptável para todos os dispositivos - celular, tablet e desktop</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🚀</div>
+                        <h3>Otimização SEO</h3>
+                        <p>Sites otimizados para aparecer no Google e atrair mais clientes</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="portfolio">
+            <div class="container">
+                <h2>Projetos Realizados</h2>
+                <p class="portfolio-subtitle">Conheça alguns dos nossos trabalhos mais recentes</p>
+                
+                <div class="portfolio-filters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="institucional">Institucional</button>
+                    <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+                    <button class="filter-btn" data-filter="landing">Landing Page</button>
+                </div>
+                
+                <div class="portfolio-slider">
+                    <div class="portfolio-track">
+                        <div class="portfolio-item" data-category="institucional">
+                            <div class="portfolio-image">
+                                <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=250&fit=crop&crop=center" alt="Advocacia Silva & Associados">
+                                <div class="portfolio-overlay">
+                                    <div class="portfolio-info">
+                                        <h4>Silva & Associados Advocacia</h4>
+                                        <p>Site institucional completo com blog jurídico, área do cliente e sistema de agendamento</p>
+                                        <div class="portfolio-tags">
+                                            <span>Institucional</span>
+                                            <span>Blog</span>
+                                            <span>Área do Cliente</span>
+                                            <span>SEO</span>
+                                        </div>
+                                        <div class="portfolio-link">
+                                            <small>📱 silvaadvocacia.com.br (fictício)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="portfolio-content">
+                                <h3>Silva & Associados</h3>
+                                <p>Escritório de Advocacia • 15 dias</p>
+                            </div>
+                        </div>
+                        
+                        <div class="portfolio-item" data-category="ecommerce">
+                            <div class="portfolio-image">
+                                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=250&fit=crop&crop=center" alt="Bella Moda Store">
+                                <div class="portfolio-overlay">
+                                    <div class="portfolio-info">
+                                        <h4>Bella Moda Store</h4>
+                                        <p>E-commerce completo com +800 produtos, pagamento PIX/cartão, frete calculado e painel admin</p>
+                                        <div class="portfolio-tags">
+                                            <span>E-commerce</span>
+                                            <span>PIX + Cartão</span>
+                                            <span>Frete Grátis</span>
+                                            <span>Admin Panel</span>
+                                        </div>
+                                        <div class="portfolio-link">
+                                            <small>🛒 bellamoda.shop (fictício)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="portfolio-content">
+                                <h3>Bella Moda Store</h3>
+                                <p>Loja de Roupas • 28 dias</p>
+                            </div>
+                        </div>
+                        
+                        <div class="portfolio-item" data-category="landing">
+                            <div class="portfolio-image">
+                                <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=400&h=250&fit=crop&crop=center" alt="Curso Master Marketing">
+                                <div class="portfolio-overlay">
+                                    <div class="portfolio-info">
+                                        <h4>Master Marketing Digital</h4>
+                                        <p>Landing page de alto desempenho com 42% de conversão, integrada com Hotmart e pixel Facebook</p>
+                                        <div class="portfolio-tags">
+                                            <span>Landing Page</span>
+                                            <span>42% Conversão</span>
+                                            <span>Hotmart</span>
+                                            <span>Pixel FB</span>
+                                        </div>
+                                        <div class="portfolio-link">
+                                            <small>🎯 mastermarketing.com.br (fictício)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="portfolio-content">
+                                <h3>Master Marketing</h3>
+                                <p>Curso Online • 8 dias</p>
+                            </div>
+                        </div>
+                        
+                        <div class="portfolio-item" data-category="institucional">
+                            <div class="portfolio-image">
+                                <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=400&h=250&fit=crop&crop=center" alt="Clínica VitaSaúde">
+                                <div class="portfolio-overlay">
+                                    <div class="portfolio-info">
+                                        <h4>Clínica VitaSaúde</h4>
+                                        <p>Site médico moderno com agendamento online, área do paciente e integração WhatsApp</p>
+                                        <div class="portfolio-tags">
+                                            <span>Saúde</span>
+                                            <span>Agendamento</span>
+                                            <span>Área do Paciente</span>
+                                            <span>WhatsApp API</span>
+                                        </div>
+                                        <div class="portfolio-link">
+                                            <small>🏥 vitasaude.med.br (fictício)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="portfolio-content">
+                                <h3>Clínica VitaSaúde</h3>
+                                <p>Clínica Médica • 20 dias</p>
+                            </div>
+                        </div>
+                        
+                        <div class="portfolio-item" data-category="ecommerce">
+                            <div class="portfolio-image">
+                                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=250&fit=crop&crop=center" alt="Restaurante Sabor & Arte">
+                                <div class="portfolio-overlay">
+                                    <div class="portfolio-info">
+                                        <h4>Sabor & Arte Bistrô</h4>
+                                        <p>Sistema completo de delivery com cardápio digital, reservas online e integração iFood</p>
+                                        <div class="portfolio-tags">
+                                            <span>Delivery</span>
+                                            <span>Cardápio Digital</span>
+                                            <span>Reservas Online</span>
+                                            <span>iFood API</span>
+                                        </div>
+                                        <div class="portfolio-link">
+                                            <small>🍽️ saborarte.com.br (fictício)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="portfolio-content">
+                                <h3>Sabor & Arte Bistrô</h3>
+                                <p>Restaurante • 25 dias</p>
+                            </div>
+                        </div>
+                        
+                        <div class="portfolio-item" data-category="institucional">
+                            <div class="portfolio-image">
+                                <img src="https://images.unsplash.com/photo-1541976590-713941681591?w=400&h=250&fit=crop&crop=center" alt="Construtora Horizonte">
+                                <div class="portfolio-overlay">
+                                    <div class="portfolio-info">
+                                        <h4>Construtora Horizonte</h4>
+                                        <p>Site corporativo com galeria de obras, orçamento online e área de vendas exclusiva</p>
+                                        <div class="portfolio-tags">
+                                            <span>Construção</span>
+                                            <span>Galeria Interativa</span>
+                                            <span>Orçamento Online</span>
+                                            <span>CRM Vendas</span>
+                                        </div>
+                                        <div class="portfolio-link">
+                                            <small>🏗️ horizonteconstrutora.com.br (fictício)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="portfolio-content">
+                                <h3>Construtora Horizonte</h3>
+                                <p>Construção Civil • 30 dias</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="slider-btn prev" id="prevSlide">❮</button>
+                    <button class="slider-btn next" id="nextSlide">❯</button>
+                    
+                    <div class="slider-dots">
+                        <span class="dot active" data-slide="0"></span>
+                        <span class="dot" data-slide="1"></span>
+                        <span class="dot" data-slide="2"></span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Projetos Entregues</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Clientes Satisfeitos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2 Anos</div>
+                        <div class="stat-label">De Experiência</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24h</div>
+                        <div class="stat-label">Suporte Técnico</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="calculator" class="calculator-section">
+            <div class="container">
+                <h2>Calculadora de Preços</h2>
+                <p>Descubra o valor estimado do seu projeto em tempo real</p>
+                
+                <div class="calculator-container">
+                    <div class="calculator-form">
+                        <div class="calc-step active" data-step="1">
+                            <h3>1. Tipo de Site</h3>
+                            <div class="calc-options">
+                                <div class="calc-option" data-value="institucional" data-price="2000">
+                                    <div class="option-icon">🏢</div>
+                                    <h4>Site Institucional</h4>
+                                    <p>Apresentação da empresa</p>
+                                    <span class="price">R$ 1.500 - 3.000</span>
+                                </div>
+                                <div class="calc-option" data-value="ecommerce" data-price="5000">
+                                    <div class="option-icon">🛒</div>
+                                    <h4>E-commerce</h4>
+                                    <p>Loja virtual completa</p>
+                                    <span class="price">R$ 3.500 - 8.000</span>
+                                </div>
+                                <div class="calc-option" data-value="landing" data-price="1000">
+                                    <div class="option-icon">🎯</div>
+                                    <h4>Landing Page</h4>
+                                    <p>Página de conversão</p>
+                                    <span class="price">R$ 800 - 1.500</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="calc-step" data-step="2">
+                            <h3>2. Funcionalidades Extras</h3>
+                            <div class="calc-features">
+                                <label class="feature-option">
+                                    <input type="checkbox" data-price="500">
+                                    <span class="checkmark"></span>
+                                    <div class="feature-info">
+                                        <h4>Blog Integrado</h4>
+                                        <p>Sistema de posts e artigos</p>
+                                        <span class="price">+R$ 500</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="feature-option">
+                                    <input type="checkbox" data-price="800">
+                                    <span class="checkmark"></span>
+                                    <div class="feature-info">
+                                        <h4>Área do Cliente</h4>
+                                        <p>Login e dashboard personalizado</p>
+                                        <span class="price">+R$ 800</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="feature-option">
+                                    <input type="checkbox" data-price="300">
+                                    <span class="checkmark"></span>
+                                    <div class="feature-info">
+                                        <h4>Chat ao Vivo</h4>
+                                        <p>Atendimento em tempo real</p>
+                                        <span class="price">+R$ 300</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="feature-option">
+                                    <input type="checkbox" data-price="400">
+                                    <span class="checkmark"></span>
+                                    <div class="feature-info">
+                                        <h4>Multiidioma</h4>
+                                        <p>Site em português e inglês</p>
+                                        <span class="price">+R$ 400</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="calc-step" data-step="3">
+                            <h3>3. Prazo de Entrega</h3>
+                            <div class="calc-options">
+                                <div class="calc-option" data-value="express" data-multiplier="1.5">
+                                    <div class="option-icon">⚡</div>
+                                    <h4>Entrega Express</h4>
+                                    <p>Até 7 dias</p>
+                                    <span class="price">+50% valor</span>
+                                </div>
+                                <div class="calc-option" data-value="normal" data-multiplier="1">
+                                    <div class="option-icon">📅</div>
+                                    <h4>Prazo Normal</h4>
+                                    <p>15-30 dias</p>
+                                    <span class="price">Preço padrão</span>
+                                </div>
+                                <div class="calc-option" data-value="economico" data-multiplier="0.85">
+                                    <div class="option-icon">💰</div>
+                                    <h4>Econômico</h4>
+                                    <p>45-60 dias</p>
+                                    <span class="price">-15% desconto</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="calc-navigation">
+                            <button id="prevStep" class="calc-btn secondary">Voltar</button>
+                            <button id="nextStep" class="calc-btn primary">Próximo</button>
+                            <button id="generateQuote" class="calc-btn success">Gerar Orçamento</button>
+                        </div>
+                    </div>
+                    
+                    <div class="calc-summary">
+                        <h3>Resumo do Orçamento</h3>
+                        <div class="summary-item">
+                            <span>Tipo de site:</span>
+                            <span id="selectedType">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Funcionalidades extras:</span>
+                            <span id="selectedFeatures">Nenhuma</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Prazo:</span>
+                            <span id="selectedDeadline">-</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-total">
+                            <span>Total estimado:</span>
+                            <span id="totalPrice">R$ 0</span>
+                        </div>
+                        <div class="summary-note">
+                            <small>* Valores aproximados. Orçamento final pode variar conforme requisitos específicos.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="briefing" class="briefing-section">
+            <div class="container">
+                <h2>Gerador de Briefing Automático</h2>
+                <p>Nossa IA criará um briefing personalizado para seu projeto</p>
+                
+                <div class="briefing-container">
+                    <div class="briefing-form">
+                        <div class="briefing-step active" data-step="1">
+                            <h3>1. Informações Básicas</h3>
+                            <div class="form-group">
+                                <label>Nome da empresa/projeto</label>
+                                <input type="text" id="companyName" placeholder="Ex: Minha Empresa Ltda">
+                            </div>
+                            <div class="form-group">
+                                <label>Ramo de atividade</label>
+                                <select id="businessType">
+                                    <option value="">Selecione...</option>
+                                    <option value="comercio">Comércio/Varejo</option>
+                                    <option value="servicos">Serviços</option>
+                                    <option value="industria">Indústria</option>
+                                    <option value="tecnologia">Tecnologia</option>
+                                    <option value="saude">Saúde/Medicina</option>
+                                    <option value="educacao">Educação</option>
+                                    <option value="alimentacao">Alimentação</option>
+                                    <option value="beleza">Beleza/Estética</option>
+                                    <option value="advocacia">Advocacia</option>
+                                    <option value="construcao">Construção</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Público-alvo principal</label>
+                                <select id="targetAudience">
+                                    <option value="">Selecione...</option>
+                                    <option value="jovens">Jovens (18-25 anos)</option>
+                                    <option value="adultos">Adultos (26-45 anos)</option>
+                                    <option value="maduros">Maduros (46+ anos)</option>
+                                    <option value="empresas">Empresas/B2B</option>
+                                    <option value="geral">Público geral</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="briefing-step" data-step="2">
+                            <h3>2. Objetivos do Site</h3>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="vendas">
+                                    <span class="checkmark"></span>
+                                    Aumentar vendas online
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="leads">
+                                    <span class="checkmark"></span>
+                                    Gerar leads/contatos
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="credibilidade">
+                                    <span class="checkmark"></span>
+                                    Aumentar credibilidade
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="informacao">
+                                    <span class="checkmark"></span>
+                                    Informar sobre produtos/serviços
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="suporte">
+                                    <span class="checkmark"></span>
+                                    Oferecer suporte aos clientes
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="marca">
+                                    <span class="checkmark"></span>
+                                    Fortalecer a marca
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="briefing-step" data-step="3">
+                            <h3>3. Preferências de Design</h3>
+                            <div class="form-group">
+                                <label>Estilo visual preferido</label>
+                                <div class="style-options">
+                                    <div class="style-option" data-value="moderno">
+                                        <div class="style-preview modern"></div>
+                                        <span>Moderno</span>
+                                    </div>
+                                    <div class="style-option" data-value="classico">
+                                        <div class="style-preview classic"></div>
+                                        <span>Clássico</span>
+                                    </div>
+                                    <div class="style-option" data-value="minimalista">
+                                        <div class="style-preview minimal"></div>
+                                        <span>Minimalista</span>
+                                    </div>
+                                    <div class="style-option" data-value="criativo">
+                                        <div class="style-preview creative"></div>
+                                        <span>Criativo</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Cores preferidas</label>
+                                <div class="color-options">
+                                    <div class="color-option" data-value="azul" style="background: #007bff"></div>
+                                    <div class="color-option" data-value="verde" style="background: #28a745"></div>
+                                    <div class="color-option" data-value="vermelho" style="background: #dc3545"></div>
+                                    <div class="color-option" data-value="laranja" style="background: #fd7e14"></div>
+                                    <div class="color-option" data-value="roxo" style="background: #6f42c1"></div>
+                                    <div class="color-option" data-value="preto" style="background: #343a40"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="briefing-navigation">
+                            <button id="prevBriefing" class="briefing-btn secondary">Voltar</button>
+                            <button id="nextBriefing" class="briefing-btn primary">Próximo</button>
+                            <button id="generateBriefing" class="briefing-btn success">Gerar Briefing</button>
+                        </div>
+                    </div>
+                    
+                    <div class="briefing-preview">
+                        <h3>Preview do Briefing</h3>
+                        <div id="briefingContent">
+                            <p>Preencha os campos ao lado para gerar automaticamente um briefing profissional para seu projeto.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Solicite seu Orçamento</h2>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Seu e-mail" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="phone" placeholder="Seu telefone">
+                    </div>
+                    <div class="form-group">
+                        <select name="service" required>
+                            <option value="">Tipo de site desejado</option>
+                            <option value="institucional">Site Institucional</option>
+                            <option value="ecommerce">E-commerce</option>
+                            <option value="landing">Landing Page</option>
+                            <option value="blog">Blog</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Descreva seu projeto" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Enviar Solicitação</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 RDR Soluções Tecnológicas - Desenvolvimento de Sites Profissionais</p>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div id="chatWidget" class="chat-widget">
+        <div id="chatButton" class="chat-button">
+            <span>💬</span>
+            <span class="chat-text">Suporte IA</span>
+        </div>
+        
+        <div id="chatWindow" class="chat-window">
+            <div class="chat-header">
+                <h4>Assistente Virtual - RDR Soluções</h4>
+                <button id="closeChat">×</button>
+            </div>
+            <div id="chatMessages" class="chat-messages">
+                <div class="message ai-message">
+                    <div class="message-content">
+                        Olá! 👋 Sou seu assistente virtual da RDR Soluções Tecnológicas. Como posso ajudá-lo hoje?
+                        <br><br>
+                        Posso te ajudar com:
+                        <ul>
+                            <li>Definir o tipo de site ideal para seu negócio</li>
+                            <li>Estimar prazos e custos</li>
+                            <li>Explicar nossos serviços</li>
+                            <li>Gerar um briefing personalizado</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Digite sua mensagem...">
+                <button id="sendMessage">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
