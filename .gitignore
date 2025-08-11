@@ -1,0 +1,21 @@
+# Arquivos de teste
+teste*.html
+debug*.html
+*.zip
+
+# Executáveis
+ngrok*
+cloudflared*
+
+# Logs
+*.log
+
+# Cache
+.cache/
+
+# Node modules (se usar no futuro)
+node_modules/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
