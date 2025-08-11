@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(python3:*)",
+      "Bash(curl:*)",
+      "Bash(node:*)",
+      "Bash(unzip:*)",
+      "Bash(chmod:*)",
+      "Bash(./ngrok version)",
+      "Bash(./ngrok http 8000)",
+      "Bash(npm install:*)",
+      "Bash(npx localtunnel:*)",
+      "Bash(wget:*)",
+      "Bash(./cloudflared tunnel:*)",
+      "Bash(zip:*)",
+      "Bash(cp:*)",
+      "Bash(git init:*)",
+      "Bash(git config:*)",
+      "Bash(git add:*)",
+      "Bash(git remote add:*)",
+      "Bash(git branch:*)",
+      "Bash(git remote set-url:*)",
+      "Bash(git push:*)"
+    ],
+    "deny": []
+  }
+}
