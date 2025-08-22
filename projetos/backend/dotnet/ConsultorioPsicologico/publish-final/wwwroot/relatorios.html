@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios - Consultório</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container-fluid {
+            padding: 20px;
+        }
+
+        .relatorio-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .header-relatorio {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .filtros-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            height: 100%;
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .metric-label {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .metric-change {
+            font-size: 0.8em;
+            margin-top: 5px;
+        }
+
+        .metric-positive { color: #28a745; }
+        .metric-negative { color: #dc3545; }
+        .metric-neutral { color: #6c757d; }
+
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+        }
+
+        .tabela-relatorio {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .table-responsive {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .table th {
+            background: #f8f9fa;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .btn-export {
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-weight: 600;
+        }
+
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            border-radius: 10px;
+        }
+
+        .periodo-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: #007bff;
+            color: white;
+        }
+
+        .relatorio-tipo {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .relatorio-tipo:hover {
+            border-color: #007bff;
+            background: #f8f9ff;
+        }
+
+        .relatorio-tipo.active {
+            border-color: #007bff;
+            background: #e7f3ff;
+        }
+
+        .relatorio-tipo h6 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .relatorio-tipo p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Header -->
+        <div class="relatorio-card">
+            <div class="header-relatorio">
+                <h2><i class="fas fa-chart-line"></i> Relatórios e Analytics</h2>
+                <p>Análise completa de dados do consultório</p>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filtros-container">
+            <div class="row align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label">Período</label>
+                    <select class="form-select" id="periodoSelect" onchange="aplicarFiltros()">
+                        <option value="hoje">Hoje</option>
+                        <option value="semana">Esta Semana</option>
+                        <option value="mes" selected>Este Mês</option>
+                        <option value="trimestre">Trimestre</option>
+                        <option value="ano">Este Ano</option>
+                        <option value="customizado">Período Customizado</option>
+                    </select>
+                </div>
+                <div class="col-md-2" id="dataInicioContainer" style="display: none;">
+                    <label class="form-label">Data Início</label>
+                    <input type="date" class="form-control" id="dataInicio">
+                </div>
+                <div class="col-md-2" id="dataFimContainer" style="display: none;">
+                    <label class="form-label">Data Fim</label>
+                    <input type="date" class="form-control" id="dataFim">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Médico</label>
+                    <select class="form-select" id="medicoSelect" onchange="aplicarFiltros()">
+                        <option value="">Todos</option>
+                        <option value="dr-silva">Dr. Silva</option>
+                        <option value="dra-santos">Dra. Santos</option>
+                        <option value="dr-oliveira">Dr. Oliveira</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-primary" onclick="gerarRelatorio()">
+                        <i class="fas fa-sync-alt"></i> Atualizar Relatório
+                    </button>
+                    <button class="btn btn-outline-secondary" onclick="limparFiltros()">
+                        <i class="fas fa-eraser"></i> Limpar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Métricas Principais -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <div class="metric-value text-primary" id="totalConsultas">0</div>
+                    <div class="metric-label">Total de Consultas</div>
+                    <div class="metric-change metric-positive" id="changeConsultas">+0%</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <div class="metric-value text-success" id="faturamento">R$ 0</div>
+                    <div class="metric-label">Faturamento</div>
+                    <div class="metric-change metric-positive" id="changeFaturamento">+0%</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <div class="metric-value text-info" id="novosUnicospacientes">0</div>
+                    <div class="metric-label">Novos Pacientes</div>
+                    <div class="metric-change metric-positive" id="changeNovos">+0%</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card">
+                    <div class="metric-value text-warning" id="tempoMedio">0min</div>
+                    <div class="metric-label">Tempo Médio</div>
+                    <div class="metric-change metric-neutral" id="changeTempo">-0%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráficos -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="chart-container">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5><i class="fas fa-chart-line"></i> Consultas por Período</h5>
+                        <div class="export-buttons">
+                            <button class="btn btn-sm btn-outline-primary btn-export" onclick="exportarGrafico('consultas')">
+                                <i class="fas fa-download"></i> PNG
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="graficoConsultas"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="chart-container">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5><i class="fas fa-chart-pie"></i> Por Especialidade</h5>
+                        <div class="export-buttons">
+                            <button class="btn btn-sm btn-outline-primary btn-export" onclick="exportarGrafico('especialidades')">
+                                <i class="fas fa-download"></i> PNG
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="graficoEspecialidades"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <h5><i class="fas fa-chart-bar"></i> Faturamento Mensal</h5>
+                    <div class="chart-wrapper">
+                        <canvas id="graficoFaturamento"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="chart-container">
+                    <h5><i class="fas fa-clock"></i> Horários de Pico</h5>
+                    <div class="chart-wrapper">
+                        <canvas id="graficoHorarios"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabela Detalhada -->
+        <div class="tabela-relatorio">
+            <div class="p-3 bg-light border-bottom">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-table"></i> Detalhes das Consultas</h5>
+                    <div class="export-buttons">
+                        <button class="btn btn-success btn-export" onclick="exportarTabela('excel')">
+                            <i class="fas fa-file-excel"></i> Excel
+                        </button>
+                        <button class="btn btn-danger btn-export" onclick="exportarTabela('pdf')">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </button>
+                        <button class="btn btn-info btn-export" onclick="exportarTabela('csv')">
+                            <i class="fas fa-file-csv"></i> CSV
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Paciente</th>
+                            <th>Médico</th>
+                            <th>Tipo</th>
+                            <th>Status</th>
+                            <th>Duração</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaConsultas">
+                        <!-- Dados carregados dinamicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+            <div class="text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Carregando...</span>
+                </div>
+                <p class="mt-2">Gerando relatório...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Relatório Customizado -->
+    <div class="modal fade" id="modalRelatorioCustom" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Relatório Customizado</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Tipos de Relatório</h6>
+                            <div class="relatorio-tipo active" data-tipo="consultas">
+                                <h6><i class="fas fa-stethoscope"></i> Consultas</h6>
+                                <p>Relatório detalhado de todas as consultas realizadas</p>
+                            </div>
+                            <div class="relatorio-tipo" data-tipo="financeiro">
+                                <h6><i class="fas fa-dollar-sign"></i> Financeiro</h6>
+                                <p>Análise de faturamento, recebimentos e pendências</p>
+                            </div>
+                            <div class="relatorio-tipo" data-tipo="pacientes">
+                                <h6><i class="fas fa-users"></i> Pacientes</h6>
+                                <p>Cadastro de pacientes, frequência e histórico</p>
+                            </div>
+                            <div class="relatorio-tipo" data-tipo="medicos">
+                                <h6><i class="fas fa-user-md"></i> Médicos</h6>
+                                <p>Performance e estatísticas por profissional</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Configurações</h6>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Formato de Saída</label>
+                                <select class="form-select" id="formatoSaida">
+                                    <option value="pdf">PDF</option>
+                                    <option value="excel">Excel</option>
+                                    <option value="csv">CSV</option>
+                                    <option value="json">JSON</option>
+                                </select>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Período</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <input type="date" class="form-control" id="customDataInicio">
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="date" class="form-control" id="customDataFim">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="incluirGraficos" checked>
+                                    <label class="form-check-label" for="incluirGraficos">
+                                        Incluir Gráficos
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="incluirDetalhes" checked>
+                                    <label class="form-check-label" for="incluirDetalhes">
+                                        Incluir Detalhes
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="enviarEmail">
+                                    <label class="form-check-label" for="enviarEmail">
+                                        Enviar por Email
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="gerarRelatorioCustomizado()">
+                        <i class="fas fa-cog"></i> Gerar Relatório
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="sistema-notificacoes.js"></script>
+    <script src="relatorios.js"></script>
+</body>
+</html>

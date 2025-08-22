@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Consultório Psicológico</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-heavy: rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(-60px) rotate(240deg); }
+        }
+
+        .login-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px var(--shadow-heavy);
+            overflow: hidden;
+            max-width: 450px;
+            width: 100%;
+            margin: 20px;
+            position: relative;
+            z-index: 1;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .logo-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: spin 8s linear infinite;
+            background: linear-gradient(45deg, #ffffff, #e3f2fd, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .login-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-body {
+            padding: 40px 35px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 15px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .form-control::placeholder {
+            color: rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-login {
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 15px;
+            padding: 15px 30px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-login:hover::before {
+            left: 100%;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .btn-login:active {
+            transform: translateY(-1px);
+        }
+
+        .demo-info {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1));
+            border: 1px solid rgba(79, 172, 254, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .demo-info h6 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .demo-item {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            padding: 12px;
+            margin: 8px 0;
+            font-size: 0.85rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .demo-item strong {
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .demo-item small {
+            color: #666;
+            display: block;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spinner 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spinner {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: floatShapes 15s infinite linear;
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            left: 70%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            left: 40%;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatShapes {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .login-container {
+                margin: 10px;
+                max-width: 95%;
+            }
+            
+            .login-header {
+                padding: 40px 20px;
+            }
+            
+            .login-body {
+                padding: 30px 25px;
+            }
+            
+            .logo-icon {
+                font-size: 3rem;
+            }
+            
+            .login-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Success animation */
+        .success-check {
+            display: none;
+            color: #28a745;
+            animation: checkmark 0.6s ease-in-out;
+        }
+
+        @keyframes checkmark {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.3);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Estilos do Modal de Cadastro */
+        .tipo-usuario-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .tipo-usuario-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .tipo-usuario-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            border: none;
+            border-radius: 0;
+        }
+
+        .btn-outline-primary {
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating shapes animation -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-header">
+            <div class="logo-icon">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h1>Consultório Psicológico</h1>
+            <p>Sistema Integrado de Gestão</p>
+        </div>
+        
+        <div class="login-body">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="Digite seu email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="senha" class="form-label">Senha</label>
+                    <input type="password" class="form-control" id="senha" placeholder="Digite sua senha" required>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-login">
+                        <span class="loading-spinner"></span>
+                        <i class="fas fa-sign-in-alt me-2"></i>
+                        <span class="btn-text">Entrar</span>
+                        <i class="fas fa-check success-check"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-3">
+                <p class="mb-2 text-muted">Não possui uma conta?</p>
+                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#cadastroModal">
+                    <i class="fas fa-user-plus me-2"></i>Cadastre-se
+                </button>
+            </div>
+
+            <div class="demo-info">
+                <h6><i class="fas fa-info-circle me-2"></i>Credenciais de Demonstração</h6>
+                
+                <div class="demo-item">
+                    <strong>👨‍⚕️ Médico/Admin</strong>
+                    <small>admin@clinica.com | 123456</small>
+                </div>
+                
+                <div class="demo-item">
+                    <strong>👩‍💼 Secretária</strong>
+                    <small>recepcionista@clinica.com | 123456</small>
+                </div>
+                
+                <div class="demo-item">
+                    <strong>👤 Paciente</strong>
+                    <small>maria.silva@email.com | 123456</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Cadastro -->
+    <div class="modal fade" id="cadastroModal" tabindex="-1" aria-labelledby="cadastroModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" style="background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);">
+                <div class="modal-header" style="background: var(--secondary-gradient); color: white;">
+                    <h5 class="modal-title" id="cadastroModalLabel">
+                        <i class="fas fa-user-plus me-2"></i>Criar Nova Conta
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="cadastroForm">
+                        <!-- Tipo de Usuário -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Tipo de Conta</label>
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="card tipo-usuario-card" data-tipo="paciente">
+                                        <div class="card-body text-center p-3">
+                                            <i class="fas fa-user fa-2x text-primary mb-2"></i>
+                                            <h6 class="mb-0">Paciente</h6>
+                                            <small class="text-muted">Agendar consultas</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="card tipo-usuario-card" data-tipo="funcionario">
+                                        <div class="card-body text-center p-3">
+                                            <i class="fas fa-user-tie fa-2x text-info mb-2"></i>
+                                            <h6 class="mb-0">Funcionário</h6>
+                                            <small class="text-muted">Acesso profissional</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dados Pessoais -->
+                        <div class="row" id="dadosPessoais" style="display: none;">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="cadastroNome" class="form-label">Nome Completo</label>
+                                    <input type="text" class="form-control" id="cadastroNome" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="cadastroTelefone" class="form-label">Telefone</label>
+                                    <input type="tel" class="form-control" id="cadastroTelefone" placeholder="(00) 00000-0000">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label for="cadastroEmail" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="cadastroEmail" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="cadastroSenha" class="form-label">Senha</label>
+                                    <input type="password" class="form-control" id="cadastroSenha" minlength="6" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="confirmarSenha" class="form-label">Confirmar Senha</label>
+                                    <input type="password" class="form-control" id="confirmarSenha" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Campos específicos para funcionários -->
+                        <div id="camposFuncionario" style="display: none;">
+                            <div class="mb-3">
+                                <label for="cadastroCargo" class="form-label">Cargo/Função</label>
+                                <select class="form-select" id="cadastroCargo">
+                                    <option value="">Selecione um cargo</option>
+                                    <option value="Recepcionista">Recepcionista</option>
+                                    <option value="Psicólogo">Psicólogo(a)</option>
+                                    <option value="Administrador">Administrador</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info" id="aguardandoAprovacao" style="display: none;">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Importante:</strong> Contas de funcionários precisam ser aprovadas pela administração.
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnCriarConta" disabled>
+                        <i class="fas fa-save me-2"></i>Criar Conta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Auto-complete para demonstração baseado no email
+        document.getElementById('email').addEventListener('input', function() {
+            const email = this.value.toLowerCase();
+            const senhaField = document.getElementById('senha');
+            
+            // Auto-preenchimento da senha para demonstração
+            if (email.includes('admin') || email.includes('doutor')) {
+                senhaField.value = '123456';
+            } else if (email.includes('recepcionista') || email.includes('secretaria')) {
+                senhaField.value = '123456';
+            } else if (email.includes('maria') || email.includes('paciente')) {
+                senhaField.value = '123456';
+            }
+        });
+
+        // Animação do botão de login
+        function showLoginAnimation() {
+            const btn = document.querySelector('.btn-login');
+            const spinner = btn.querySelector('.loading-spinner');
+            const icon = btn.querySelector('.fa-sign-in-alt');
+            const text = btn.querySelector('.btn-text');
+            const check = btn.querySelector('.success-check');
+            
+            // Mostrar loading
+            spinner.style.display = 'inline-block';
+            icon.style.display = 'none';
+            text.textContent = 'Entrando...';
+            
+            setTimeout(() => {
+                // Mostrar sucesso
+                spinner.style.display = 'none';
+                check.style.display = 'inline-block';
+                text.textContent = 'Sucesso!';
+            }, 1500);
+        }
+
+        // Determinar tipo de usuário automaticamente baseado no email
+        function determinarTipoUsuario(email) {
+            email = email.toLowerCase();
+            
+            if (email.includes('admin') || email.includes('doutor') || email.includes('medico')) {
+                return 'admin';
+            } else if (email.includes('recepcionista') || email.includes('secretaria')) {
+                return 'recepcionista';
+            } else {
+                return 'paciente';
+            }
+        }
+
+        // Login unificado
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const senha = document.getElementById('senha').value.trim();
+            
+            if (!email || !senha) {
+                alert('Por favor, preencha email e senha.');
+                return;
+            }
+
+            // Iniciar animação
+            showLoginAnimation();
+            
+            // Determinar tipo automaticamente
+            const tipoUsuario = determinarTipoUsuario(email);
+            
+            try {
+                // Tentar login via API para todos os usuários
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ Email: email, Senha: senha })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // Redirecionar baseado no tipo de usuário retornado pela API
+                    switch(data.tipoUsuario) {
+                        case 2: // TipoUsuario.Doutor
+                            localStorage.setItem('tipoUsuario', 'Doutor');
+                            localStorage.setItem('usuarioNome', data.nome);
+                            localStorage.setItem('usuarioId', data.usuarioId);
+                            localStorage.setItem('medicoToken', data.token);
+                            
+                            setTimeout(() => {
+                                window.location.href = 'dashboard-medico.html';
+                            }, 2000);
+                            return;
+                            
+                        case 3: // TipoUsuario.Recepcionista
+                            localStorage.setItem('tipoUsuario', 'Recepcionista');
+                            localStorage.setItem('usuarioNome', data.nome);
+                            localStorage.setItem('usuarioId', data.usuarioId);
+                            localStorage.setItem('recepcionistaToken', data.token);
+                            
+                            setTimeout(() => {
+                                window.location.href = 'dashboard-recepcionista.html';
+                            }, 2000);
+                            return;
+                            
+                        case 1: // TipoUsuario.Paciente
+                            localStorage.setItem('tipoUsuario', 'Paciente');
+                            localStorage.setItem('usuarioNome', data.nome);
+                            localStorage.setItem('usuarioId', data.usuarioId);
+                            localStorage.setItem('pacienteId', data.pacienteId);
+                            localStorage.setItem('pacienteToken', data.token);
+                            
+                            setTimeout(() => {
+                                window.location.href = 'portal-paciente.html';
+                            }, 2000);
+                            return;
+                            
+                        case 4: // TipoUsuario.Administrador
+                            localStorage.setItem('tipoUsuario', 'Administrador');
+                            localStorage.setItem('usuarioNome', data.nome);
+                            localStorage.setItem('usuarioId', data.usuarioId);
+                            localStorage.setItem('adminToken', data.token);
+                            
+                            setTimeout(() => {
+                                window.location.href = 'dashboard-medico.html';
+                            }, 2000);
+                            return;
+                    }
+                } else {
+                    const errorData = await response.text();
+                    if (errorData.includes('não encontrado')) {
+                        throw new Error('Usuário não encontrado');
+                    } else if (errorData.includes('inválida')) {
+                        throw new Error('Senha inválida');
+                    } else {
+                        throw new Error('Credenciais inválidas');
+                    }
+                }
+                
+                // Se chegou aqui, algo deu errado
+                throw new Error('Erro no login');
+                
+            } catch (error) {
+                console.error('Erro no login:', error);
+                
+                // Resetar botão
+                const btn = document.querySelector('.btn-login');
+                const spinner = btn.querySelector('.loading-spinner');
+                const icon = btn.querySelector('.fa-sign-in-alt');
+                const text = btn.querySelector('.btn-text');
+                const check = btn.querySelector('.success-check');
+                
+                spinner.style.display = 'none';
+                check.style.display = 'none';
+                icon.style.display = 'inline-block';
+                text.textContent = 'Entrar';
+                
+                alert(`Email ou senha incorretos!
+
+📧 Credenciais de demonstração:
+• Médico/Admin: admin@clinica.com | 123456
+• Secretária: recepcionista@clinica.com | 123456  
+• Paciente: maria.silva@email.com | 123456`);
+            }
+        });
+
+        // Demo rápido - F9 para login admin direto
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F9') {
+                localStorage.setItem('tipoUsuario', 'Doutor');
+                localStorage.setItem('usuarioNome', 'Administrador');
+                localStorage.setItem('usuarioId', '1');
+                window.location.href = 'dashboard-medico.html';
+            }
+        });
+
+        // Adicionar efeito de particles no clique
+        document.addEventListener('click', function(e) {
+            createRipple(e);
+        });
+
+        function createRipple(event) {
+            const ripple = document.createElement('div');
+            const rect = document.body.getBoundingClientRect();
+            const size = 10;
+            
+            ripple.style.position = 'fixed';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = event.clientX + 'px';
+            ripple.style.top = event.clientY + 'px';
+            ripple.style.animation = 'ripple-effect 0.6s ease-out';
+            
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+
+        // CSS dinâmico para ripple effect
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple-effect {
+                0% {
+                    transform: translate(-50%, -50%) scale(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(-50%, -50%) scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // === FUNCIONALIDADE DO MODAL DE CADASTRO ===
+        let tipoUsuarioSelecionado = null;
+
+        // Seleção do tipo de usuário
+        document.querySelectorAll('.tipo-usuario-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove seleção anterior
+                document.querySelectorAll('.tipo-usuario-card').forEach(c => c.classList.remove('selected'));
+                
+                // Adiciona seleção atual
+                this.classList.add('selected');
+                tipoUsuarioSelecionado = this.dataset.tipo;
+                
+                // Mostra campos de dados pessoais
+                document.getElementById('dadosPessoais').style.display = 'block';
+                
+                // Mostra/esconde campos específicos
+                if (tipoUsuarioSelecionado === 'funcionario') {
+                    document.getElementById('camposFuncionario').style.display = 'block';
+                    document.getElementById('aguardandoAprovacao').style.display = 'block';
+                } else {
+                    document.getElementById('camposFuncionario').style.display = 'none';
+                    document.getElementById('aguardandoAprovacao').style.display = 'none';
+                }
+                
+                // Habilita botão de criar conta
+                validarFormularioCadastro();
+            });
+        });
+
+        // Validação em tempo real do formulário
+        document.querySelectorAll('#cadastroForm input, #cadastroForm select').forEach(input => {
+            input.addEventListener('input', validarFormularioCadastro);
+            input.addEventListener('change', validarFormularioCadastro);
+        });
+
+        function validarFormularioCadastro() {
+            const nome = document.getElementById('cadastroNome').value.trim();
+            const email = document.getElementById('cadastroEmail').value.trim();
+            const senha = document.getElementById('cadastroSenha').value;
+            const confirmarSenha = document.getElementById('confirmarSenha').value;
+            const cargo = document.getElementById('cadastroCargo').value;
+            
+            let valido = true;
+            
+            // Verificações básicas
+            if (!tipoUsuarioSelecionado || !nome || !email || !senha || !confirmarSenha) {
+                valido = false;
+            }
+            
+            // Validar email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                valido = false;
+            }
+            
+            // Validar senha
+            if (senha.length < 6) {
+                valido = false;
+            }
+            
+            // Confirmar senha
+            if (senha !== confirmarSenha) {
+                valido = false;
+            }
+            
+            // Para funcionários, validar cargo
+            if (tipoUsuarioSelecionado === 'funcionario' && !cargo) {
+                valido = false;
+            }
+            
+            document.getElementById('btnCriarConta').disabled = !valido;
+        }
+
+        // Criar nova conta
+        document.getElementById('btnCriarConta').addEventListener('click', async function() {
+            const btn = this;
+            const btnText = btn.innerHTML;
+            
+            try {
+                // Mostrar loading
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Criando conta...';
+                
+                const dados = {
+                    Email: document.getElementById('cadastroEmail').value.trim(),
+                    Senha: document.getElementById('cadastroSenha').value,
+                    Tipo: tipoUsuarioSelecionado === 'paciente' ? 1 : 3, // TipoUsuario.Paciente = 1, TipoUsuario.Recepcionista = 3
+                    NomeCompleto: document.getElementById('cadastroNome').value.trim(),
+                    Telefone: document.getElementById('cadastroTelefone').value.trim(),
+                    Cargo: tipoUsuarioSelecionado === 'funcionario' ? document.getElementById('cadastroCargo').value : null
+                };
+                
+                const response = await fetch('/api/auth/criar-usuario', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dados)
+                });
+                
+                if (response.ok) {
+                    // Sucesso
+                    btn.innerHTML = '<i class="fas fa-check me-2"></i>Conta criada!';
+                    btn.classList.remove('btn-primary');
+                    btn.classList.add('btn-success');
+                    
+                    setTimeout(() => {
+                        // Fechar modal
+                        bootstrap.Modal.getInstance(document.getElementById('cadastroModal')).hide();
+                        
+                        // Mostrar mensagem de sucesso
+                        if (tipoUsuarioSelecionado === 'funcionario') {
+                            alert('✅ Conta de funcionário criada com sucesso!\n\nSua conta precisa ser aprovada pela administração antes do primeiro login.');
+                        } else {
+                            alert('✅ Conta criada com sucesso!\n\nVocê já pode fazer login com suas credenciais.');
+                            
+                            // Pre-preencher o formulário de login
+                            document.getElementById('email').value = dados.Email;
+                            document.getElementById('senha').focus();
+                        }
+                        
+                        // Resetar formulário
+                        resetarFormularioCadastro();
+                    }, 1500);
+                    
+                } else {
+                    const errorData = await response.text();
+                    throw new Error(errorData || 'Erro ao criar conta');
+                }
+                
+            } catch (error) {
+                console.error('Erro ao criar conta:', error);
+                
+                // Mostrar erro
+                btn.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i>Erro!';
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-danger');
+                
+                let mensagem = 'Erro ao criar conta. Tente novamente.';
+                if (error.message.includes('Email já cadastrado')) {
+                    mensagem = 'Este email já está cadastrado. Tente fazer login ou use outro email.';
+                }
+                
+                alert('❌ ' + mensagem);
+                
+                setTimeout(() => {
+                    btn.innerHTML = btnText;
+                    btn.classList.remove('btn-danger');
+                    btn.classList.add('btn-primary');
+                    btn.disabled = false;
+                }, 2000);
+            }
+        });
+
+        // Resetar formulário quando modal é fechado
+        document.getElementById('cadastroModal').addEventListener('hidden.bs.modal', function () {
+            resetarFormularioCadastro();
+        });
+
+        function resetarFormularioCadastro() {
+            // Resetar seleção de tipo
+            document.querySelectorAll('.tipo-usuario-card').forEach(c => c.classList.remove('selected'));
+            tipoUsuarioSelecionado = null;
+            
+            // Limpar campos
+            document.getElementById('cadastroForm').reset();
+            
+            // Ocultar seções
+            document.getElementById('dadosPessoais').style.display = 'none';
+            document.getElementById('camposFuncionario').style.display = 'none';
+            document.getElementById('aguardandoAprovacao').style.display = 'none';
+            
+            // Resetar botão
+            const btn = document.getElementById('btnCriarConta');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-save me-2"></i>Criar Conta';
+            btn.classList.remove('btn-success', 'btn-danger');
+            btn.classList.add('btn-primary');
+        }
+
+        // Formatação de telefone
+        document.getElementById('cadastroTelefone').addEventListener('input', function() {
+            let value = this.value.replace(/\D/g, '');
+            
+            if (value.length <= 11) {
+                if (value.length <= 2) {
+                    value = value.replace(/(\d{2})/, '($1');
+                } else if (value.length <= 7) {
+                    value = value.replace(/(\d{2})(\d{5})/, '($1) $2');
+                } else {
+                    value = value.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+                }
+            }
+            
+            this.value = value;
+        });
+    </script>
+</body>
+</html>

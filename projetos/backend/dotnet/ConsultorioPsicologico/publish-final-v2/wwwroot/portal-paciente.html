@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Paciente - Consultório</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            margin: 30px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4facfe;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 10px 20px rgba(108, 117, 125, 0.3);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-color: #28a745;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #dc3545;
+        }
+
+        .alert-info {
+            background: #cce7ff;
+            color: #004085;
+            border-color: #0066cc;
+        }
+
+        .scale-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .scale-input input[type="range"] {
+            flex: 1;
+        }
+
+        .scale-value {
+            background: #4facfe;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4facfe;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .summary-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .status-info {
+            background: #17a2b8;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Portal do Paciente</h1>
+            <p>Complete suas informações para agilizar sua consulta</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="content">
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Carregando...</p>
+            </div>
+
+            <div id="alerts"></div>
+
+            <!-- Etapa 1: Login -->
+            <div id="step1" class="step active">
+                <h2>🔐 Acesso ao Portal</h2>
+                <p style="margin-bottom: 20px; color: #666;">Digite seu email para acessar o portal:</p>
+                
+                <!-- Verificação de Email -->
+                <div id="emailVerification">
+                    <div class="form-group">
+                        <label for="emailInput">Email</label>
+                        <input type="email" id="emailInput" placeholder="seu-email@exemplo.com" required>
+                    </div>
+                    
+                    <div class="buttons">
+                        <div></div>
+                        <button class="btn" onclick="verificarEmail()">Continuar</button>
+                    </div>
+                </div>
+
+                <!-- Login com Senha (para usuários existentes) -->
+                <div id="loginComSenha" style="display: none;">
+                    <div class="alert alert-info">
+                        <strong>Bem-vindo de volta, <span id="nomeUsuario"></span>!</strong><br>
+                        Digite sua senha para acessar o portal:
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="senhaLogin">Senha</label>
+                        <input type="password" id="senhaLogin" placeholder="Digite sua senha" required>
+                    </div>
+                    
+                    <div class="buttons">
+                        <button class="btn btn-secondary" onclick="voltarParaEmail()">Voltar</button>
+                        <button class="btn" onclick="fazerLoginComSenha()">Entrar</button>
+                    </div>
+                </div>
+
+                <!-- Cadastro Completo (para emails não encontrados) -->
+                <div id="cadastroCompleto" style="display: none;">
+                    <div class="alert alert-info">
+                        <strong>Email não encontrado!</strong><br>
+                        Complete seu cadastro para criar sua conta:
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nomeCompleto">Nome Completo</label>
+                        <input type="text" id="nomeCompleto" placeholder="Seu nome completo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cpfCadastro">CPF (apenas números)</label>
+                        <input type="text" id="cpfCadastro" placeholder="12345678901" maxlength="11" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dataNascimentoCadastro">Data de Nascimento</label>
+                        <input type="date" id="dataNascimentoCadastro" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefoneCadastro">Telefone</label>
+                        <input type="tel" id="telefoneCadastro" placeholder="(11) 99999-9999" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="senhaCadastro">Crie uma Senha (mínimo 6 caracteres)</label>
+                        <input type="password" id="senhaCadastro" placeholder="Digite uma senha segura" minlength="6" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmarSenhaCadastro">Confirme a Senha</label>
+                        <input type="password" id="confirmarSenhaCadastro" placeholder="Digite a senha novamente" minlength="6" required>
+                    </div>
+                    
+                    <div class="buttons">
+                        <button class="btn btn-secondary" onclick="voltarParaEmail()">Voltar</button>
+                        <button class="btn" onclick="realizarCadastroCompleto()">Criar Conta</button>
+                    </div>
+                </div>
+
+                <!-- Primeiro Acesso (para usuários que ainda não definiram senha) -->
+                <div id="primeiroAcesso" style="display: none;">
+                    <div class="alert alert-warning">
+                        <strong>Primeiro acesso detectado!</strong><br>
+                        Para sua segurança, confirme seus dados e crie uma senha:
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cpfPrimeiroAcesso">CPF (apenas números)</label>
+                        <input type="text" id="cpfPrimeiroAcesso" placeholder="12345678901" maxlength="11" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dataNascimentoPrimeiroAcesso">Data de Nascimento</label>
+                        <input type="date" id="dataNascimentoPrimeiroAcesso" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="novaSenha">Crie uma Senha (mínimo 6 caracteres)</label>
+                        <input type="password" id="novaSenha" placeholder="Digite uma senha segura" minlength="6" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmarSenha">Confirme a Senha</label>
+                        <input type="password" id="confirmarSenha" placeholder="Digite a senha novamente" minlength="6" required>
+                    </div>
+                    
+                    <div class="buttons">
+                        <button class="btn btn-secondary" onclick="voltarParaEmail()">Voltar</button>
+                        <button class="btn" onclick="definirSenhaPrimeiroAcesso()">Criar Conta</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Etapa 2: Dados Pessoais -->
+            <div id="step2" class="step">
+                <h2>👤 Confirme seus Dados Pessoais</h2>
+                <p style="margin-bottom: 20px; color: #666;">Verifique e atualize suas informações se necessário:</p>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefone">Telefone</label>
+                        <input type="tel" id="telefone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profissao">Profissão</label>
+                        <input type="text" id="profissao">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="endereco">Endereço Completo</label>
+                    <textarea id="endereco" placeholder="Rua, número, bairro, cidade, CEP"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contatoEmergencia">Contato de Emergência</label>
+                        <input type="text" id="contatoEmergencia" placeholder="Nome do contato">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefoneEmergencia">Telefone de Emergência</label>
+                        <input type="tel" id="telefoneEmergencia">
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn btn-secondary" onclick="voltarEtapa()">Voltar</button>
+                    <button class="btn" onclick="salvarDadosPessoais()">Continuar</button>
+                </div>
+            </div>
+
+            <!-- Etapa 3: Anamnese -->
+            <div id="step3" class="step">
+                <h2>📋 Informações Médicas</h2>
+                <p style="margin-bottom: 20px; color: #666;">Essas informações ajudam o médico a preparar melhor sua consulta:</p>
+                
+                <div class="form-group">
+                    <label for="queixaPrincipal">Motivo principal da consulta *</label>
+                    <textarea id="queixaPrincipal" placeholder="Descreva brevemente o que o trouxe aqui hoje..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="sintomasAtuais">Sintomas atuais</label>
+                    <textarea id="sintomasAtuais" placeholder="Liste os sintomas que está sentindo atualmente..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="medicamentosAtuais">Medicamentos em uso</label>
+                    <textarea id="medicamentosAtuais" placeholder="Liste todos os medicamentos que está tomando (nome e dosagem)..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="historicoFamiliar">Histórico familiar relevante</label>
+                    <textarea id="historicoFamiliar" placeholder="Histórico de doenças ou condições na família..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Nível de dor/desconforto (0 = sem dor, 10 = dor extrema)</label>
+                    <div class="scale-input">
+                        <input type="range" id="escalaDor" min="0" max="10" value="0" oninput="updateScaleValue(this.value)">
+                        <span class="scale-value" id="scaleValue">0</span>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn btn-secondary" onclick="voltarEtapa()">Voltar</button>
+                    <button class="btn" onclick="salvarAnamnese()">Continuar</button>
+                </div>
+            </div>
+
+            <!-- Etapa 4: Finalização -->
+            <div id="step4" class="step">
+                <h2>✅ Revisão e Finalização</h2>
+                <p style="margin-bottom: 20px; color: #666;">Revise suas informações antes de finalizar:</p>
+                
+                <div class="summary-card">
+                    <h3 style="margin-bottom: 15px;">Resumo das Informações</h3>
+                    <div id="summaryContent"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="expectativasConsulta">O que espera desta consulta?</label>
+                    <textarea id="expectativasConsulta" placeholder="Suas expectativas e objetivos para o tratamento..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="informacoesAdicionais">Informações adicionais (opcional)</label>
+                    <textarea id="informacoesAdicionais" placeholder="Algo mais que gostaria que o médico soubesse..."></textarea>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn btn-secondary" onclick="voltarEtapa()">Voltar</button>
+                    <button class="btn" onclick="finalizarPreenchimento()">Finalizar</button>
+                </div>
+            </div>
+
+            <!-- Etapa 5: Sucesso -->
+            <div id="step5" class="step">
+                <div style="text-align: center; padding: 40px 0;">
+                    <div style="font-size: 4em; margin-bottom: 20px;">🎉</div>
+                    <h2 style="color: #28a745;">Preenchimento Concluído!</h2>
+                    <p style="font-size: 1.2em; margin: 20px 0; color: #666;">
+                        Obrigado por preencher suas informações. Nossa equipe recebeu seus dados e entrará em contato em breve.
+                    </p>
+                    
+                    <div class="status-badge status-success" id="statusFinal">
+                        Dados enviados com sucesso
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <p><strong>Próximos passos:</strong></p>
+                        <ul style="text-align: left; display: inline-block; margin: 10px 0;">
+                            <li>Nossa recepcionista validará suas informações</li>
+                            <li>Você será notificado quando tudo estiver pronto</li>
+                            <li>O médico terá acesso às suas informações antes da consulta</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="portal-paciente.js"></script>
+</body>
+</html>

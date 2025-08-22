@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check-in - Consultório Psicológico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .checkin-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .checkin-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .search-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #28a745;
+            box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 120px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 10px 20px rgba(108, 117, 125, 0.3);
+        }
+
+        .patient-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .patient-card:hover {
+            border-color: #28a745;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .patient-card.selected {
+            border-color: #28a745;
+            background: #f8fff9;
+        }
+
+        .patient-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .patient-details h3 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .patient-details p {
+            color: #666;
+            margin: 3px 0;
+        }
+
+        .appointment-time {
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-agendado {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .status-chegou {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .status-atendimento {
+            background: #fd7e14;
+            color: white;
+        }
+
+        .status-finalizado {
+            background: #28a745;
+            color: white;
+        }
+
+        .confirmation-card {
+            background: #f8fff9;
+            border: 2px solid #28a745;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .confirmation-card .icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .confirmation-card h3 {
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        .queue-info {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .queue-info h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .queue-position {
+            font-size: 2em;
+            font-weight: bold;
+            color: #28a745;
+            margin: 10px 0;
+        }
+
+        .waiting-list {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .waiting-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .waiting-item:last-child {
+            border-bottom: none;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-color: #28a745;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #dc3545;
+        }
+
+        .alert-info {
+            background: #cce7ff;
+            color: #004085;
+            border-color: #0066cc;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #28a745;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .time-display {
+            background: #343a40;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .patient-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Check-in</h1>
+            <p>Confirme sua chegada para agilizar seu atendimento</p>
+        </div>
+
+        <div class="content">
+            <div class="time-display" id="timeDisplay"></div>
+            
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Carregando...</p>
+            </div>
+
+            <div id="alerts"></div>
+
+            <!-- Seção de Busca do Paciente -->
+            <div id="searchSection" class="checkin-section active">
+                <div class="search-container">
+                    <h2>🔍 Encontre seu agendamento</h2>
+                    <p style="margin-bottom: 20px; color: #666;">Digite seus dados para localizar sua consulta de hoje:</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="searchCpf">CPF (apenas números)</label>
+                            <input type="text" id="searchCpf" placeholder="12345678901" maxlength="11">
+                        </div>
+                        <div class="form-group">
+                            <label for="searchPhone">Telefone</label>
+                            <input type="tel" id="searchPhone" placeholder="(11) 99999-9999">
+                        </div>
+                    </div>
+                    
+                    <button class="btn" onclick="buscarAgendamentos()" style="width: 100%; margin-top: 10px;">
+                        🔍 Buscar Meus Agendamentos
+                    </button>
+                </div>
+
+                <!-- Lista de Agendamentos Encontrados -->
+                <div id="appointmentsList" style="display: none;">
+                    <h3>📅 Seus agendamentos de hoje:</h3>
+                    <div id="appointmentsContainer"></div>
+                </div>
+            </div>
+
+            <!-- Seção de Confirmação -->
+            <div id="confirmationSection" class="checkin-section">
+                <div class="confirmation-card">
+                    <div class="icon">✅</div>
+                    <h3>Check-in Realizado!</h3>
+                    <p style="margin-bottom: 20px;">Sua chegada foi confirmada com sucesso.</p>
+                    
+                    <div id="patientInfoCard"></div>
+                    
+                    <div class="queue-info">
+                        <h4>📊 Posição na fila</h4>
+                        <div class="queue-position" id="queuePosition">-</div>
+                        <p>Aguarde ser chamado pela recepção</p>
+                    </div>
+
+                    <button class="btn btn-secondary" onclick="voltarInicio()">
+                        🔄 Novo Check-in
+                    </button>
+                </div>
+            </div>
+
+            <!-- Seção da Fila de Espera -->
+            <div id="queueSection" class="checkin-section">
+                <div class="waiting-list">
+                    <h3>👥 Fila de Atendimento</h3>
+                    <p style="margin-bottom: 20px; color: #666;">Pacientes aguardando atendimento:</p>
+                    <div id="waitingQueue"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="checkin.js"></script>
+</body>
+</html>

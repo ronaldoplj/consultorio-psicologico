@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fila de Atendimento - Consultório</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container-fluid {
+            padding: 20px;
+        }
+
+        .fila-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .header-fila {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .paciente-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .paciente-item:hover {
+            background: #f8f9fa;
+        }
+
+        .paciente-item:last-child {
+            border-bottom: none;
+        }
+
+        .posicao-fila {
+            background: #007bff;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .posicao-fila.atendendo {
+            background: #28a745;
+            animation: pulse 2s infinite;
+        }
+
+        .posicao-fila.aguardando {
+            background: #ffc107;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .paciente-info {
+            flex: 1;
+        }
+
+        .paciente-nome {
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        .paciente-detalhes {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-aguardando { background: #fff3cd; color: #856404; }
+        .status-atendendo { background: #d4edda; color: #155724; }
+        .status-concluido { background: #d1ecf1; color: #0c5460; }
+        .status-ausente { background: #f8d7da; color: #721c24; }
+
+        .tempo-espera {
+            font-size: 0.9em;
+            color: #666;
+            margin-left: 10px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.8em;
+        }
+
+        .estatisticas {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .controles {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .painel-chamada {
+            background: #28a745;
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .painel-chamada h3 {
+            margin: 0 0 10px 0;
+        }
+
+        .paciente-chamado {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .tempo-real {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8">
+                <!-- Painel Principal da Fila -->
+                <div class="fila-card">
+                    <div class="header-fila">
+                        <h2><i class="fas fa-users"></i> Fila de Atendimento</h2>
+                        <p>Gerenciamento em tempo real dos pacientes</p>
+                    </div>
+
+                    <div class="p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5>Pacientes na Fila</h5>
+                            <div>
+                                <button class="btn btn-primary btn-sm" onclick="atualizarFila()">
+                                    <i class="fas fa-sync-alt"></i> Atualizar
+                                </button>
+                                <button class="btn btn-success btn-sm" onclick="chamarProximo()">
+                                    <i class="fas fa-arrow-right"></i> Chamar Próximo
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="filaContainer">
+                            <!-- Lista de pacientes será carregada aqui -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <!-- Painel de Chamada Atual -->
+                <div class="painel-chamada" id="painelChamada" style="display: none;">
+                    <h3><i class="fas fa-bullhorn"></i> Chamando Agora</h3>
+                    <div class="paciente-chamado" id="pacienteChamado">-</div>
+                    <div class="tempo-real" id="tempoAtendimento">Aguardando...</div>
+                </div>
+
+                <!-- Estatísticas -->
+                <div class="estatisticas">
+                    <h5 class="mb-3"><i class="fas fa-chart-bar"></i> Estatísticas do Dia</h5>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="stat-item">
+                                <div class="stat-number" id="totalFila">0</div>
+                                <div class="stat-label">Na Fila</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-item">
+                                <div class="stat-number" id="totalAtendidos">0</div>
+                                <div class="stat-label">Atendidos</div>
+                            </div>
+                        </div>
+                        <div class="col-6 mt-3">
+                            <div class="stat-item">
+                                <div class="stat-number" id="tempoMedio">0min</div>
+                                <div class="stat-label">Tempo Médio</div>
+                            </div>
+                        </div>
+                        <div class="col-6 mt-3">
+                            <div class="stat-item">
+                                <div class="stat-number" id="totalAusentes">0</div>
+                                <div class="stat-label">Ausentes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controles -->
+                <div class="controles">
+                    <h5 class="mb-3"><i class="fas fa-cogs"></i> Controles</h5>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Tipo de Atendimento</label>
+                        <select class="form-select" id="tipoAtendimento">
+                            <option value="geral">Consulta Geral</option>
+                            <option value="retorno">Retorno</option>
+                            <option value="emergencia">Emergência</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Médico Responsável</label>
+                        <select class="form-select" id="medicoResponsavel">
+                            <option value="dr-silva">Dr. Silva</option>
+                            <option value="dra-santos">Dra. Santos</option>
+                            <option value="dr-oliveira">Dr. Oliveira</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-warning" onclick="pausarFila()">
+                            <i class="fas fa-pause"></i> Pausar Fila
+                        </button>
+                        <button class="btn btn-info" onclick="reorganizarFila()">
+                            <i class="fas fa-sort"></i> Reorganizar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Detalhes do Paciente -->
+    <div class="modal fade" id="modalPaciente" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detalhes do Paciente</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="modalPacienteContent">
+                    <!-- Conteúdo carregado dinamicamente -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-success" onclick="iniciarAtendimento()">Iniciar Atendimento</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="sistema-notificacoes.js"></script>
+    <script src="fila-atendimento.js"></script>
+</body>
+</html>

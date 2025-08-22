@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Consultório Psicológico</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-heavy: rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(-60px) rotate(240deg); }
+        }
+
+        .login-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px var(--shadow-heavy);
+            overflow: hidden;
+            max-width: 450px;
+            width: 100%;
+            margin: 20px;
+            position: relative;
+            z-index: 1;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .logo-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: spin 8s linear infinite;
+            background: linear-gradient(45deg, #ffffff, #e3f2fd, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .login-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-body {
+            padding: 40px 35px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 15px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .form-control::placeholder {
+            color: rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-login {
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 15px;
+            padding: 15px 30px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-login:hover::before {
+            left: 100%;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .btn-login:active {
+            transform: translateY(-1px);
+        }
+
+        .demo-info {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1));
+            border: 1px solid rgba(79, 172, 254, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .demo-info h6 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .demo-item {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            padding: 12px;
+            margin: 8px 0;
+            font-size: 0.85rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .demo-item strong {
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .demo-item small {
+            color: #666;
+            display: block;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spinner 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spinner {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: floatShapes 15s infinite linear;
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            left: 70%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            left: 40%;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatShapes {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .login-container {
+                margin: 10px;
+                max-width: 95%;
+            }
+            
+            .login-header {
+                padding: 40px 20px;
+            }
+            
+            .login-body {
+                padding: 30px 25px;
+            }
+            
+            .logo-icon {
+                font-size: 3rem;
+            }
+            
+            .login-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Success animation */
+        .success-check {
+            display: none;
+            color: #28a745;
+            animation: checkmark 0.6s ease-in-out;
+        }
+
+        @keyframes checkmark {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.3);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating shapes animation -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-header">
+            <div class="logo-icon">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h1>Consultório Psicológico</h1>
+            <p>Sistema Integrado de Gestão</p>
+        </div>
+        
+        <div class="login-body">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="Digite seu email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="senha" class="form-label">Senha</label>
+                    <input type="password" class="form-control" id="senha" placeholder="Digite sua senha" required>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-login">
+                        <span class="loading-spinner"></span>
+                        <i class="fas fa-sign-in-alt me-2"></i>
+                        <span class="btn-text">Entrar</span>
+                        <i class="fas fa-check success-check"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="demo-info">
+                <h6><i class="fas fa-info-circle me-2"></i>Credenciais de Demonstração</h6>
+                
+                <div class="demo-item">
+                    <strong>👨‍⚕️ Médico/Admin</strong>
+                    <small>admin@clinica.com | 123456</small>
+                </div>
+                
+                <div class="demo-item">
+                    <strong>👩‍💼 Secretária</strong>
+                    <small>recepcionista@clinica.com | 123456</small>
+                </div>
+                
+                <div class="demo-item">
+                    <strong>👤 Paciente</strong>
+                    <small>maria.silva@email.com | 123456</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Auto-complete para demonstração baseado no email
+        document.getElementById('email').addEventListener('input', function() {
+            const email = this.value.toLowerCase();
+            const senhaField = document.getElementById('senha');
+            
+            // Auto-preenchimento da senha para demonstração
+            if (email.includes('admin') || email.includes('doutor')) {
+                senhaField.value = '123456';
+            } else if (email.includes('recepcionista') || email.includes('secretaria')) {
+                senhaField.value = '123456';
+            } else if (email.includes('maria') || email.includes('paciente')) {
+                senhaField.value = '123456';
+            }
+        });
+
+        // Animação do botão de login
+        function showLoginAnimation() {
+            const btn = document.querySelector('.btn-login');
+            const spinner = btn.querySelector('.loading-spinner');
+            const icon = btn.querySelector('.fa-sign-in-alt');
+            const text = btn.querySelector('.btn-text');
+            const check = btn.querySelector('.success-check');
+            
+            // Mostrar loading
+            spinner.style.display = 'inline-block';
+            icon.style.display = 'none';
+            text.textContent = 'Entrando...';
+            
+            setTimeout(() => {
+                // Mostrar sucesso
+                spinner.style.display = 'none';
+                check.style.display = 'inline-block';
+                text.textContent = 'Sucesso!';
+            }, 1500);
+        }
+
+        // Determinar tipo de usuário automaticamente baseado no email
+        function determinarTipoUsuario(email) {
+            email = email.toLowerCase();
+            
+            if (email.includes('admin') || email.includes('doutor') || email.includes('medico')) {
+                return 'admin';
+            } else if (email.includes('recepcionista') || email.includes('secretaria')) {
+                return 'recepcionista';
+            } else {
+                return 'paciente';
+            }
+        }
+
+        // Login unificado
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const senha = document.getElementById('senha').value.trim();
+            
+            if (!email || !senha) {
+                alert('Por favor, preencha email e senha.');
+                return;
+            }
+
+            // Iniciar animação
+            showLoginAnimation();
+            
+            // Determinar tipo automaticamente
+            const tipoUsuario = determinarTipoUsuario(email);
+            
+            try {
+                // Tentar login via API primeiro
+                if (tipoUsuario === 'admin' && email === 'admin@clinica.com' && senha === '123456') {
+                    const response = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ Email: email, Senha: senha })
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        localStorage.setItem('tipoUsuario', 'Doutor');
+                        localStorage.setItem('usuarioNome', data.nome);
+                        localStorage.setItem('usuarioId', data.usuarioId);
+                        localStorage.setItem('medicoToken', data.token);
+                        
+                        setTimeout(() => {
+                            window.location.href = 'dashboard-medico.html';
+                        }, 2000);
+                        return;
+                    }
+                }
+                
+                if (tipoUsuario === 'recepcionista' && email === 'recepcionista@clinica.com' && senha === '123456') {
+                    const response = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ Email: email, Senha: senha })
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        localStorage.setItem('tipoUsuario', 'Recepcionista');
+                        localStorage.setItem('usuarioNome', data.nome);
+                        localStorage.setItem('usuarioId', data.usuarioId);
+                        localStorage.setItem('recepcionistaToken', data.token);
+                        
+                        setTimeout(() => {
+                            window.location.href = 'dashboard-recepcionista.html';
+                        }, 2000);
+                        return;
+                    }
+                }
+                
+                // Login de paciente (sem API)
+                if (tipoUsuario === 'paciente' && email === 'maria.silva@email.com' && senha === '123456') {
+                    localStorage.setItem('tipoUsuario', 'Paciente');
+                    localStorage.setItem('usuarioNome', 'Maria Silva');
+                    localStorage.setItem('usuarioId', '1');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'portal-paciente.html';
+                    }, 2000);
+                    return;
+                }
+                
+                // Credenciais inválidas
+                throw new Error('Credenciais inválidas');
+                
+            } catch (error) {
+                console.error('Erro no login:', error);
+                
+                // Resetar botão
+                const btn = document.querySelector('.btn-login');
+                const spinner = btn.querySelector('.loading-spinner');
+                const icon = btn.querySelector('.fa-sign-in-alt');
+                const text = btn.querySelector('.btn-text');
+                const check = btn.querySelector('.success-check');
+                
+                spinner.style.display = 'none';
+                check.style.display = 'none';
+                icon.style.display = 'inline-block';
+                text.textContent = 'Entrar';
+                
+                alert(`Email ou senha incorretos!
+
+📧 Credenciais de demonstração:
+• Médico/Admin: admin@clinica.com | 123456
+• Secretária: recepcionista@clinica.com | 123456  
+• Paciente: maria.silva@email.com | 123456`);
+            }
+        });
+
+        // Demo rápido - F9 para login admin direto
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F9') {
+                localStorage.setItem('tipoUsuario', 'Doutor');
+                localStorage.setItem('usuarioNome', 'Administrador');
+                localStorage.setItem('usuarioId', '1');
+                window.location.href = 'dashboard-medico.html';
+            }
+        });
+
+        // Adicionar efeito de particles no clique
+        document.addEventListener('click', function(e) {
+            createRipple(e);
+        });
+
+        function createRipple(event) {
+            const ripple = document.createElement('div');
+            const rect = document.body.getBoundingClientRect();
+            const size = 10;
+            
+            ripple.style.position = 'fixed';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = event.clientX + 'px';
+            ripple.style.top = event.clientY + 'px';
+            ripple.style.animation = 'ripple-effect 0.6s ease-out';
+            
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+
+        // CSS dinâmico para ripple effect
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple-effect {
+                0% {
+                    transform: translate(-50%, -50%) scale(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(-50%, -50%) scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
